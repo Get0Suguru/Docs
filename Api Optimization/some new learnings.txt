@@ -1,0 +1,9 @@
+new learnings 
+
+
+#1 Indexing & Optimizations 
+
+Indexes reduce query time from O(n) to O(log n).
+Impact: Faster search and filtering, improving user experience for browsing and reducing server load.
+
+#2 Access Token & Refresh Token fking bithc
