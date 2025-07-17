@@ -1,0 +1,90 @@
+spring security    quickies
+
+
+revision
+
+-------------------------------------------------------
+
+#1 basic Idea 
+
+spring security is a filter chain based framework for 2 things 
+	(I) authentication  -> check identity (user/pass)
+	(ii) authorization  -> check permission (user,ad)
+
+-------------------------------------------------------
+
+#2 How it works 
+
+   ^ Spring security use Security Filer chain 
+   ^ those filters are like checking points a "http" req
+	has to go through   
+
+Main Filter:-
+
+ * UsernamePasswordAuthenticationFilter  <- for user/pass
+ 
+  * user custom filter also come here 
+  * also the i) basic authentication filter 
+	     ii) jwtAuthenticationFilter too
+
+
+-------------------------------------------------------
+
+#3 Security config (flastbacks)
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+            .csrf().disable()
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN")
+                .anyRequest().permitAll()
+            )
+            .formLogin(Customizer.withDefaults())
+            .httpBasic(Customizer.withDefaults());
+
+        return http.build();
+    }
+}
+
+-------------
+* config -> to make it enable as config class
+* EnableWebSecurity -> is to make our security run instead 	of  default spring's one 
+* http request -> are going through those filters 
+	so we grabbing them in attribute u can see
+
+* disabling csrf -> csrf happened due to browser sending 	session related cookies to malicious website 	thinking its daddy
+	
+	but our session is not statefull its stateless 
+	^ mean we don't maintain session
+	^ use jwt as stateless session management 
+	^ and jwt is in auth header safe af
+
+* then comes the request matchers easy 
+
+
+-------------------------------------------------------
+
+#3   WHY MOSTLY USE CUSTOM PROVIDER   - OK
+
+
+Confusion that always arise whenever i study 
+
+Spring security fliter chain flow 
+
+🧠 But Wait — WHY define AuthenticationProvider if Spring already has one?
+✅ Reason 1: You Want FULL CONTROL
+Spring by default creates DaoAuthenticationProvider internally, but:
+
+Tu custom password encoder use kar raha hai? (e.g., BCrypt(12))
+
+Tu custom UserDetailsService use kar raha hai?
+
+Tu multiple auth providers banana chahta hai? (JWT + DB users + LDAP etc.)
+
+➡️ In sab cases me tu khud AuthenticationProvider define karta hai.

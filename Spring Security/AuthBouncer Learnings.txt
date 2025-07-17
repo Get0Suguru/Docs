@@ -1,0 +1,205 @@
+AuthBouncer Learnings
+
+
+jwt have 3 dependencies -> api, imple, Jackson
+
+
+# 1 outside extra flex stuff (might use )
+
+ * reddis				-> is for using the ram as db   -> for faster stuff (idthink I need it now ) skipping
+
+ * validation support like @email  -> Jakarta validation 
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+#2 Make Enums 
+
+I. public enum  RoleName {
+    ROLE_USER,
+    ROLE_ADMIN
+   }
+
+
+ii. @enumerated(Enumtype.-----------> odinal : for values replicated by 0, 1, 2..
+				|
+				|----> String : values are kept as string 
+
+
+---------------------------------------------------------------------------------------------------------------------------
+
+#3 Serialization   (of the auditing class) why?
+
+Serialization:
+
+You “take apart” the object and write down its state as a stream of bytes.
+
+Deserialization:
+
+Later, you or someone else can use those bytes to put the object back together exactly as it was.
+
+
+
+why?
+
+Implementing the Serializable interface in a Java class—like your Audit class—gives instances of that class the ability to be converted into a byte stream. This byte stream can then be saved to a file, sent over a network, or stored in a database, and later reconstructed back into an object (deserialization)
+
+
+
+does that matter in the polling app we saw ? ------------------------------------------------------------
+
+
+no but in my case only the audit class is serialized not the class ex user class is inheritied
+
+so whats the point of making that auditng class serializable ??
+
+i didn't get that
+no but in my case only the audit class is serialized not the class ex user class is inheritied so whats the point of making that auditng class serializable ?? i didn't get that
+Great question—let’s clarify how serialization works in your scenario and why making just the Audit class serializable might (or might not) matter.
+
+How Serialization Works with Inheritance
+When you serialize an object, all non-static, non-transient fields in its class and its parent classes are included—but only if the entire inheritance chain is serializable. If your User class inherits from Audit (or contains an Audit object), here’s what happens:
+
+
+
+1. If Audit Is a Parent Class (Inheritance)----------------------
+
+**** 
+java
+public class Audit implements Serializable { ... }
+public class User extends Audit { ... }
+When you serialize a User object, the Audit fields are included automatically (because User is a subclass and Audit is serializable).
+
+****
+
+If Audit is not serializable, then User cannot be serialized unless you mark it as transient or implement custom serialization.
+
+If you never serialize User, making Audit serializable has no effect.
+
+
+
+2. If Audit Is a Field (Composition)--------------------
+
+***
+java
+public class Audit implements Serializable { ... }
+public class User {
+    private Audit audit;
+    // ...
+}
+
+***
+
+If you serialize a User object, the audit field will be included only if Audit is serializable.
+
+If Audit is not serializable and you don’t mark audit as transient, serializing User will throw a NotSerializableException.
+
+
+
+3. If Only Audit Objects Are Serialized --------------------
+
+If you only ever serialize Audit objects (not User or any class that contains or inherits from Audit), then making Audit serializable makes sense.
+
+If you never serialize Audit objects, making it serializable is unnecessary.
+
+What’s the Point of Making Audit Serializable?
+It allows Audit objects to be saved, sent, or stored as bytes.
+
+It allows other classes (like User) to be serialized if they contain or inherit from Audit.
+
+If you never serialize anything that uses Audit, there’s no practical benefit.
+
+Key Takeaway
+Making Audit serializable only matters if you (or something in your code) actually serialize Audit objects or objects that use Audit (by inheritance or composition).
+
+If you never serialize anything that uses Audit, you don’t need to make it serializable.
+
+If you do serialize objects that use Audit, then Audit must be serializable to avoid errors.
+
+----------------------------------------------------------------------------------------------------------------
+
+
+#4 use constraint on enums 
+
+	@Column(lenght=)			trigger the varchar to be lower then default 255  | got ya 
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+#5 auditing || createdAt
+
+
+ * don't use localDate   -> that's ur time zone 
+
+ *  use the INstant  time type   -> that's the precise time in utc  (global standard jisse sare match hote hian ok)
+
+-----------------------------------------------------------------------------------------------------------------
+
+
+#6 don't name user   (User table name not allowed)
+
+user is a reserved keyword so fk u
+
+---------------------------------------------------------------------------------------------------------------
+
+#7 make updatable=false   -> 	for createdAt
+
+	@Column(here)
+
+---------------------------------------------------------------------------------------------------------------
+
+
+#8 Spring boot Starter Validation  ||  extra constraints power
+
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-validation</artifactId>
+</dependency>
+
+
+* enables -----------------
+
+@Email 
+@NotBlank
+
+
+* each have message as passable attributes ok 
+
+
+--------------------------------------------------------------------------------------------------------------
+
+#9 JWT
+
+* first of all it consist of header, payload(data), signature
+	
+	header and payload are just encoded  -> means anyone with the token can see them without checking the signature
+
+
+* ACCESS TOKEN    Referesh token
+
+	access token last for about 15 mins  | 	"refresh token" last for 7 days
+
+
+// jwts will help u with anything related to jwt
+
+
+---------------------------------------------------------------------------------------------------------------
+
+# what new Date() do
+
+new Date()
+you are creating a new instance of the Date class from the java.util package.
+
+What Does new Date() Do?
+It creates a date object representing the current date and time (down to the millisecond) at the moment it is called.
+
+Example:
+
+java
+Date now = new Date();
+System.out.println(now);
+
+
+# .name()    	on Enum    like -> user.Role.name()  	    will give the Role Enum as a string (exact one "ROLE" or "Role" or role)

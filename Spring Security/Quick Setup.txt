@@ -1,0 +1,189 @@
+if u need anything from outside spring workshop
+	use @Bean and create its instance 
+		
+	now enjoy it anywhere in code 
+
+if u need to alter something default function 
+
+	@Bean alter that shit
+
+	spring will pick urs if named well and imple correct interfc
+
+	* sometimes u gotta pass them to some other stff 
+	  like ->
+		
+		for ur userDetailsService to work
+		  	u gotta pass it to "AuthProvider"
+--------------------------------------------------------------------
+
+v.imp ->   if u authenticate through the spring inbuilt stuff 
+		like auth -> login pass by httpBasics -> enables postm
+	* ur security context will be set automatically with token
+
+	spring boot listens for that using its filters & do automatic
+
+else -> for custom stuff like /login using json, jwt or whatever 
+	u gotta authenticate manually and set security context holdr
+
+
+--------------------------------------------------------------------
+ #1 Add dependency quick  - just those 2
+------------------------------------------
+
+<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+
+------------------------------------------
+ #2  Make filter chain - quick
+------------------------------------------
+
+step-1   	SecurityConfig
+
+	2 annotation 
+
+    * @Config -> to make the config class (now here u can 		    write bean and all the config stuff 
+
+    * @EnableWebSecurity -> to make this filter chain to work			    not the one coming default wt dep
+
+
+step-2     ----------Make Filter Chain--------------
+
+@Bean		#don't forget
+public SecurityFilterChain x (HttpSecurity http, AuthProv ifwanted)
+
+    http.
+
+	sessionManagement(se-> se.sessCreaPolic(sessCrePo.stateless)
+	csrf(c->c.disable)  #uselessforStateless | no session cookie
+	.cors(withDefaults())	 # will alter class with bean later
+
+	.authorizeHttpReq(a->a
+		
+		.reqMatecher("/**(placeholder)".hasRole("ADMIN")
+	
+				# for spring u do give role likethat
+			          despite how u store in db
+			
+						.hasRole("USER")
+		
+		.reqMat("/api/se/start/don't/port/host").permitAll()
+			
+							.authentic()
+
+# formLogin and httpBasics are by Default On 	
+
+	return http.build()    		#builder method to build
+
+
+------------------------------------------
+ #3 User Auth from db || Match user against db
+------------------------------------------
+	see ss too 
+
+	story -> every request go through filters 
+
+		to make a url authenticated our user pass match for 		req within those filters
+
+		iii) match the input user = db user
+	
+		iv) that work is done by userNamePassAuthfilter
+						|
+						|
+				helped by AuthManager
+						|
+						|
+				helped by AuthProvider(Dao one)
+						|
+				     ___________|__________
+				    |			   |
+had 2 worker		      userDetailsService	PassEncod
+
+
+	what they work
+	
+* userDetailsService -> bring the appropriate User form db 
+		        make a id form out of it -> so spring loveit
+
+* passEncoder -> so the input user's pass can be hashed to match
+
+	
+			| |
+			
+	ALL BROUGHT TO DAO TO MATCH User
+
+-------------------------------------------------------------
+	
+SARR -> We need Custom AuthProvider rn
+
+	
+@Bean		# in any config class
+
+public AuthPRovider x(UserDetailsService x)
+	DaoAuthProvider x= new Dao()
+	
+	provider.setPassEncoder(either create new || pass urs @Bean)
+	provider.setUserDetailsService(x);
+	return ur_provider;
+
+
+
+------------------------------------------
+#4 Provider Ask for Worker 1  || but we gotta alter him to tell db
+------------------------------------------
+	
+	lets Alter UserDetailsService | by creating ours with @bean
+
+I)  @Service
+   		implements UserDetailsService
+
+ii) bring ur user Repo's instance
+
+iii) "require to override a method named loadUserByUsername"
+
+	|______ in attribute pass ur primary thing to user
+				mostly -> username or email
+
+
+	iv) inside the fxn write 
+
+		if (user!=null)
+			return UserProfile(Target_User)
+			
+	* 	UserProfile is the form we said above that spring 		boot loves and wanted to work with
+
+	* 	not found throw the exception
+
+
+------------------------------------------
+ #5 Setup the UserProfile    (its actually UserDetails type format)
+------------------------------------------
+		
+	the format in which spring want potential match user from db
+
+
+implements UserDetails
+
+   *	override methods 
+		|____________3 are must 
+
+   *    id, pass, authorities
+
+		for id pass return the thing from the user Obj
+
+   * for authroities return List.of(new SimpleGrantedAuthroities 			    (role_asString_from_user)  (authorities)
+
+	
+note -> a user can have multiple roles | so spring expects list 
+
+
+* yet some things pending regards setting role 
+					
