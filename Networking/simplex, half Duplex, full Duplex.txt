@@ -1,0 +1,25 @@
+------------------------------------------
+#1 simplex - is one way connection
+------------------------------------------
+
+	like a teacher teaching without chat 
+
+	its just one way going
+
+------------------------------------------
+#2 Half Duplex is 
+------------------------------------------
+
+	dual connection but 
+	
+	both can't be simentaneously one talking other listen silent
+	
+	something like walkie talkie -> if one stop only then other can 	speak
+
+------------------------------------------
+#3 full Duplex
+------------------------------------------
+
+	dual connection but simentaneously both can speak at same time 
+
+	

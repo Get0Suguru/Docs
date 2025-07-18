@@ -1,0 +1,27 @@
+network notes 
+
+
+No Sweat—Let’s Sum It Up Simple!
+Totally normal if things didn’t all land right away! Here’s the core idea, trimmed and tasty, so you can grab what matters most and come back anytime for the details.
+
+When Does Your Server Listen?
+By default: Your Spring Boot app only answers calls from itself (your own PC).
+
+With server.address=0.0.0.0: It will answer any device on your local network (LAN)—like your VM, or your phone if it’s on the same Wi-Fi.
+
+Who Can Connect to Your Server?
+On your PC (localhost): Always works.
+
+On the same Wi-Fi (LAN): Works if your server is set to 0.0.0.0 and your firewall allows it.
+
+On cellular/other networks: Can’t connect, unless you purposely open it up (with tools like Ngrok, VPN, or port forwarding), which is rarely needed for local dev.
+
+Three Rules to Remember
+“Same Wi-Fi = Same team.”
+Any device connected to your Wi-Fi can try to talk to your server (if you let them).
+
+“Cellular means outside.”
+If your phone drops the Wi-Fi and goes on SIM/internet, it’s no longer in your LAN—no access unless you build a bridge (like Ngrok).
+
+“No accidental internet party.”
+Making your server open on 0.0.0.0 doesn’t let the whole world in, unless you deliberately open your router’s doors (which you probably never should for dev stuff).
