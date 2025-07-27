@@ -1,0 +1,72 @@
+------------------------------------------
+🎩 Raw WebSocket vs STOMP (bada difference)
+------------------------------------------
+
+#  Raw WebSocket kya karta hai?
+   
+    * WebSocket khud ek naked pipeline hai.
+
+    * Tum bas ek string bhej sakte ho → jaise "Hello Bro" 
+		ya "{"type": 	"chat", "msg": "hi"}".
+
+
+    * Matlab tumhe khud decide karna hoga:
+
+	-> kaunsa string kaunsa event hai (chat, join, typing, etc.)
+
+	-> kaise topic/room manage karoge
+
+	-> kaise ek bande ko private msg bhejna hai
+
+👉 Soch raw WebSocket = ek naked road mil gayi, but traffic rules, signals, lanes kuch nahi. 
+		
+	* ab ya to har car apne root khud banayegi 
+
+	* ya tu hawaldar banke bina rules walo ko guide kar 
+		this is ur topic and event  manual guide in json 
+
+
+------------------------------------------
+# What A BS -> let STOMP DO make the rules all follow -> automatic
+------------------------------------------
+
+
+-----------------------------------------------------------------------
+|	HERE 							      |
+|								      |
+| Event = kis type ka message bhej raha hai tu.	 		      |
+|		|-> like chat, userjoined, or usertyping 	      |
+|								      |
+| Topic = ek channel jisme log subscribe karte hain.		      |
+|								      |
+| Room = ek specific space jisme log hote hain 			      |
+|	      |->same as topic, but usually private/group-based	      |
+-----------------------------------------------------------------------
+
+
+
+------------------------------------------
+#  STOMP Commands Breakdown 
+------------------------------------------
+
+* Connect/Disconnect -> Start aur end ka handshake. with STOMP websocket
+
+
+* Subscribe -> client be like :- I want to listen msg of that topic 
+
+	ex -> /topic/public -> every msg here will be send to subscribed 
+		
+
+* Send -> client sending msg to a topic
+
+	ex-> it will be send to /topic/public 	
+		visible to all the guys subscribed in that 
+
+* Message ->
+
+
+	What server sends as a msg
+
+	MESSAGE
+	destination:/topic/public
+	body:hello world

@@ -1,0 +1,59 @@
+------------------------------------------
+🖐️ Handshake ka Matlab
+------------------------------------------
+
+Networking me handshake = initial agreement / ritual jo client aur server karte hain before they start proper baat-cheet.
+Soch: tum ek party me jaate ho → pehle handshake (hi-hello), phir dosti-baat shuru. Agar handshake fail → dosti hi nahi hogi.
+
+
+------------------------------------------
+🔗 WebSocket Handshake
+------------------------------------------
+
+WebSocket normal HTTP protocol ke upar born hota hai.
+Step by step:
+
+
+* Client → Server:  Client ek special HTTP request bhejta hai:
+
+------------------------------------------------------------------------
+|								      	|
+| “Upgrade” header: Upgrade: websocket	  # upgrade connection type   	|
+|								      	|
+|  “Connection” header: Connection: Upgrade		     	      	|  
+|								      	|
+|  Random key: Sec-WebSocket-Key				      	|
+|									|
+|									|
+|  Ye keh raha hota hai:						|
+|  👉 “Bhai mujhe HTTP nahi chahiye, WebSocket mode on kar de!”		|
+------------------------------------------------------------------------
+
+
+* server -> client  || Agar server ready hai → response bhejta hai:
+
+	" Status: 101 Switching Protocols "
+
+Confirm headers (Upgrade: websocket, Connection: Upgrade)
+
+Sec-WebSocket-Accept (ek cryptographic confirmation of client’s key)
+
+
+# Matlab
+------------------------------------------
+👉 “Okay bro, switch kar lete hain. Ab hum dono WebSocket mebaat kareng”
+------------------------------------------
+
+
+* Persistent Tunnel Created:
+	Ab TCP socket khula rahta hai dono taraf → dono freely message 	bhej sakte hain.
+
+* Difference from Normal HTTP
+	HTTP: har request ek “knock knock” → server open → reply → band.
+
+* WebSocket: 
+	ek baar handshake → 
+		direct gate khula → 
+			ab continuously andar-bahar jaa sakte ho.
+
+

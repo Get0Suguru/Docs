@@ -1,0 +1,40 @@
+------------------------------------------
+#1 WebSocket
+------------------------------------------
+
+ websockets enable "continuous"  "2 way communication channel"
+			btw a client and a server 
+	
+	* this means the data updates realtime by the full duplex 
+	  without the api calls 
+
+	* Ek baar handshake ho gaya → dono freely message bhej sakte 	  hain → real-time.
+
+	* how it works is first connection is made btw 2 parties via 	  TCP after that they can do full deplex real time 
+
+
+------------------------------------------
+#2 Subscribing to someone 
+------------------------------------------
+
+	if u subscribe to a group u get that group's msg 
+
+	concept used in chat type app 
+
+
+------------------------------------------
+#3 STOMP messaging -> simple text oriented msg protocol
+------------------------------------------
+
+
+	this helps u to transfer msg over the websocket protocol
+
+	and all the stuff of subscribing and shit 
+
+
+------------------------------------------
+saar -> websocket for realtime connection 
+
+	stomp for the messaging organization and structure for that 
+	websocket type shit
+------------------------------------------

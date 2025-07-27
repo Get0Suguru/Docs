@@ -1,0 +1,26 @@
+NOTE -> 
+	
+	messageBroker = wo banda jo msg ko route karega “kahan se aya → 	kahan jaana hai.”
+
+------------------------------------------
+#1 add dependencies -> only one (ezz shit) 
+------------------------------------------
+
+
+------------------------------------------
+#2 make the config class 
+------------------------------------------
+
+i.	@Configuration
+	@EnableWebSocketMessageBroker
+
+public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
+
+
+
+ii. 	override 2 main methods named 
+
+		configureMessageBroker
+
+		registerStompEndpoints
+
