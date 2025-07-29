@@ -1,0 +1,33 @@
+going online with projects 
+
+
+# for db -> railwire   (there u make ur sql connection and then remote it to workbench   from there export it from local at load data to the connected one exx)
+
+
+# backend -> use docker and its preety simple 
+
+	I. make a maven package from the command -> it will make the fatjar and all 
+	ii. then easily create a docker file 
+
+	iii.  create the build then tag   (into the docker note)
+
+	with this ur get it In your local docker pc -> if didn't got the docker cloud do it manually 
+
+# use render, railwaire -> anyone giving web dev deployment feature -> choose docker iamge 
+
+	upload    + don't forget to use proper db online one + don't forget to add the env variables 
+
+# for frontend it much easier 
+	
+	ofc create .env and /public -> make a redirect file ok 
+
+	then npn run build  -> get build in folder starting from d (I forgot)   -> its build for normal react and vite - d
+ 	
+	
+best for static just show ur index.html and inner update karo bas 
+
+
+netlify ez  
+
+
+all gucii uploads 

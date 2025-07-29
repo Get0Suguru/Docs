@@ -1,0 +1,116 @@
+deploy mf 
+
+---------------------------------------------------------------------------------------------------
+# database 
+
+
+	I. first go to railwaire	
+	
+		* do create for sql  -> create new  
+		* mistake -> don't got for the host port and connecting through connect  of workbench    NOO
+
+		* go to the railway -> ur project -> data -> press connect -> go to public section
+
+			
+		copy raw my sql command 
+		mysql -h yamabiko.proxy.rlwy.net -u root -p HsFyJOgGnMVKWzQtopTvkwhDhrMvrUVm --port 38541 --protocol=TCP railway
+		
+		host - yamabiko.proxy.rlwy.net
+		u  username 
+		p pass 
+
+		fill those 
+
+		not u get in variables dick
+
+
+
+
+dammn connected like charm
+
+
+	ii. how to create a dump
+
+		go to server -> export -> choose and export as a single containing file (caution)
+
+	iii. just import other side 
+
+
+
+
+================================================================================================================================
+
+
+#2 time for backend now 
+
+high intenstity -> either add cors or kill me plz 
+
+I m done with redeploy asgain aand again
+
+
+		I. make the variables soft coded external (not hardcoded)
+		
+			use .env
+
+
+	general application.properties 
+
+		DB_URL=jdbc:mysql://localhost:3306/potato_gaming
+		DB_USER=root
+		DB_PASS=password
+
+	this was .env to use value say ${DB_URL}
+
+--------------------------------------
+
+	# after railway
+
+	DB_URL = jdbc:mysql://yamabiko.proxy.rlwy.net/railway
+
+	user name and pass from the public url 
+	-p and -u -h those are ur helpers in the public url
+
+
+	mvn clean -> to clear target folder
+
+	mvn clean package -DskipTests
+
+
+run ur docker app once ot make it start 
+
+# then do the build -> docker build -t fabrichub-backend .
+
+
+# once build done do the tagging 
+
+docker tag potato-gaming getosuguru/potato-gaming:latest
+docker push getosuguru/potato-gaming:latest
+
+
+---------------------------------------------------------
+
+
+# 3 time for frontend modifications
+ 
+
+.evn is made like this   (make In root)
+
+VITE_META_URL=https://fabrichub-backend.onrender.com
+
+
+ii. make a file in public folder named -> _redirects  
+
+content as it is 
+
+/*    /index.html   200
+
+---
+
+iii. if u forgot to set the cors in backend 
+use proxy in frontend ezz
+
+
+
+
+
+	

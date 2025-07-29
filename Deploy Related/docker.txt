@@ -1,0 +1,31 @@
+docker
+
+
+to upload image to docker
+
+#1 create the Dockerfile 
+
+having 5 things in it  -> u can find them easily
+--------------------------------------------------------
+
+#2 create image with this command
+
+docker build -t fabrichub-backend .
+
+its like git (system inside only)
+
+-----------------------------------------------------------
+once you are done generating the image u need to 
+
+#3  tag the application
+
+tagging will tag it with ur online -> its like github 
+
+with ur account u can get it anywhere
+
+
+so tag
+
+
+docker tag fabrichub-backend getosuguru/fabrichub-backend:latest
+docker push getosuguru/fabrichub-backend:latest
