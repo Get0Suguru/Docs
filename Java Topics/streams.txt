@@ -1,0 +1,183 @@
+streams
+
+feature introduced in java 8
+	which helps us to process collections (simple )
+	in a function and declarative manner
+
+	manne stream ki help se hum lambda wgrah laga payenge
+
+	
+	simplify the data processing for collection
+	improve readability and maintainability
+	embrace function programming 
+	enable easy parallelisma -> without multithreading wow
+
+
+
+if I want to play with a collection using functional and declarative manner 
+to merko us collection ko stream me convert karna padega
+
+
+
+so stream became - final version after converting to stream is -> 
+	a sequence of elements supporting functional and 	declarative programming 
+
+
+# how to use stream
+	source, intermediate operations and terminal operation
+
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
+int count = 0;
+for (int i : numbers) {
+if (i % 2 == 0) {
+count++;
+
+System.out.println(count);
+System. out.println(numbers. stream(). filter(x->x% 2 == 0).count());
+
+
+
+intermediate operations - beech ke 
+terminal operation - last me - result aakhir chahiye kya 
+			end operation kind u can say
+
+
+------------------------------------------------------------
+
+//// Creating Streams
+// 1. From collections
+List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
+Stream<Integer> stream = list.stream();
+// 2. From Arrays
+String[] array = {"a", "b", "c"};
+Stream<String> stream1 = Arrays.stream(array);
+// 3. Using Stream. of()
+Stream<String> stream2 = Stream.of( ... values: "a", "b");
+// 4. Infinite streams
+Stream<Integer> generate = Stream.generate(() -> 1);
+Stream.iterate( seed: 1, x -> x + 1) . limit ( maxSize: 100). collect(Collectors. toList());
+
+do tarike hai generate and iterate - ok (his words)
+for infinite stream / khud ki stream based on some function generation
+
+------------------------------------------------------------
+
+INTERMEdiate Operations 
+
+intermediate operations transform a stream into another stream
+
+.filter(x -> )
+
+using it for a list 
+mann ki aankho se dekhoge to loop chal raha hai ok 
+list of students ss taken
+
+
+this intermediate operation gives a new stream 
+u can call it filteredStream Stream<String> ofc
+
+
+NOTE -> THEY are lazy (means ) until tum stream pe terminal operation nahi lagate (end karne wale) 
+tab tak tumhari old stream to new stream nahi chalegea
+	usme tumne jo kuch bhi lagaya ex - filter nhi chaleg
+
+______________________________
+(intermediate operation kar re)
+_______________________________
+
+#1 filter  -> done - filter ke kaam ata hai and takes a predicate (condition wala ) 
+
+
+
+#2 Map ->  ye leta hai function and deta hai output 
+		for what functions made for 
+		but ye pure collection ke liye kar deta hai
+
+#3 sorted -> nothing fancy
+		still the sorted() can take custom sorting 		tech u can pass (ss taken)
+
+#4 distinct -> 
+
+	ex-> ek list me 2 same name ke bacche 
+		and I count the baccche satring with a 
+		result aaya 2 but I want distinct 
+		got me 
+	
+	intermediate fxn lagane se stream hi milti hai
+	so simple . laga and next fxn
+
+#5 limit -> to limit the no of output 	
+		easy af
+
+#6 skip -> skip a no of items in list 
+	ex - starting ki 10	
+
+
+________________________
+Terminal operations
+-------------------------
+
+whi bc to end a stream -> the somehow decide what u gonna get in the return of that stream (once u had made all the operations on it )
+
+"Stream se result nikalwane ke liye"
+
+#1 collect ->
+	this takes a collector 
+
+	karta kya hai -> ye tumhari stream ke sare elements 
+	ko leke unko nayi list me daal deta hai and 
+
+		result me list deta 
+	
+	extras ->
+		collectors.toList()
+		collectors.toset()	
+			to map 	
+		and many more
+	
+	simple saral -> result me collection chahiye 
+
+#2 foreach
+	
+	its somewhere like mix of intermediate and terminal
+	
+	it takes some in and eats up no out + ends the 	
+	stream
+
+#3 reduce 
+	combines element to produce a single result 
+
+
+#4 count 
+	already know
+
+#5 anyMatch, allMatch, noneMatch
+	
+	they all takes predicate (bool wala function)
+
+	if any inside list satisfies lambda fxn -> true
+	
+	allmatch -> all inside list has to satisfy the 
+			lambda fxn -> then u get true
+
+	no match -> none match - u get true out
+
+#6 findfirst, findAny
+
+	to get the first element out of stream - ok
+	to get any element out of stream - ok
+	
+	both gives optional[Integer] 	
+			coz they may or maynot be present
+
+
+	#5 and 6 are short circuit methods 
+		as soon as they found the condition met 		or break 	
+		they fking stop ok 
+		they don't waste energy on the entire stream
+
+	 
+
+
+
+
