@@ -1,0 +1,12 @@
+		
+
+mongo db username - gautam45taneja
+
+password-  MnWeHdOgaUlXvOxk
+
+
+connection string - mongodb+srv://gautam45taneja:MnWeHdOgaUlXvOxk@cluster0.swf8sn9.mongodb.net/
+
+
+use this | 
+mongodb+srv://gautam45taneja:<db_password>@cluster0.swf8sn9.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0

@@ -1,0 +1,28 @@
+mongoshell
+
+# to start shell
+	mongosh
+
+# to show dbs
+	show dbs
+
+# select a database 
+
+	use db_name    (from the list u get from above cmd)
+
+# to get all collections
+
+	show collections
+
+# to find all
+	
+	db.collection_name.find();
+	
+	will bring all the document in a collection db
+
+# to delete all
+
+	db.collection_name.deleteMany()
+
+					pass {}  in arg
+
