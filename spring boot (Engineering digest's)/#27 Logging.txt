@@ -1,0 +1,112 @@
+-------------------------------
+# why ?  -> track unseen things wrong happening (kuch fata but ptani lga)
+-------------------------------
+
+
+		* jo normally pakad me nahi aaraha 
+
+		* logs file check karke pata laga skte kahan dikkat hai
+ 
+_______________________________________________________________________
+
+-------------------------------
+# what is logging ?
+-------------------------------
+
+	* essential aspect of application development helps to 
+					
+		________________|________________
+	       |				 |	
+	    Monitor 				troubleshoot
+
+
+		their application
+	
+_________________________________________________________________________
+
+-------------------------------
+# Options -> various options for logging in spring boot 
+-------------------------------
+
+	--> LogBack
+
+	--> Log4j2
+
+	--> java util logging (JUL)
+
+
+-------------------------------
+   * LogBack
+-------------------------------
+	
+	* Popular "default" logging framework 
+		->  in spring boot 
+
+	* gives flexible 
+		-> configuration   
+		-> good performance 
+
+-------------------------------
+    * Log4j2
+-------------------------------
+
+	* another widely used logging framework
+		
+		* crazy features 
+
+			--> asynchronous logging 
+			--> supports various  " output format "
+
+	async (revisit) -> doing more then one thing at once 
+			  * rather sitting ideal for one to end then next
+	
+
+-------------------------------
+     * JUL 
+-------------------------------
+
+	* "default" logging framework included 
+			--> in java standard edition (java)
+
+	* very less feature rich 
+			* but straight forward
+
+
+
+-------------------------------
+# SAAR -> use generally "LogBack"  (Spring boot's default)
+
+		* simple 	&	* flexible 
+
+
+	ii) default configuration is 
+		--> embedded in spring boot  (just not visible in s code)
+				 -> no setup just go
+
+-------------------------------
+
+
+
+_________________________________________________________________________
+
+
+-------------------------------
+# Customize (logback's logging configuration)
+-------------------------------
+
+
+     * make "logback.xml" file in 
+		-> src/main/resources   
+
+     * spring boot detects the file 
+		-> and use urs instead of default configuraiton
+
+
+_________________________________________________________________________
+
+
+-------------------------------
+# Structure of Default Log  || 	Running IN the Console (when app run)
+-------------------------------
+	
+	

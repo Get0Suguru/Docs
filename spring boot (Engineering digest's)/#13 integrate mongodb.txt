@@ -1,0 +1,90 @@
+---------------------------------------
+#1 setting up things 
+---------------------------------------
+
+to integrate mongodb 
+
+1. add dependency
+
+2. spring.data.mognodb.host=localhost
+			port=27017
+			database=db_name
+			username
+			password
+
+get info from -> mongosh
+
+bunch of info about ur system mongo db
+
+
+---------------------------------------
+#2 mongo db structre and working 
+---------------------------------------
+
+mongo have db too 
+
+first come db -> users
+
+each db have bunch of COLLECTIONS 
+
+collection of DOCUMENTS 
+
+	a document is a json 
+	single record of data 
+
+that document have various FIELDS
+
+---------------------------------------
+#3 how to / replacement of extends JpaRepo
+---------------------------------------
+
+
+use MongoRepsitory<ModelClass, id_type>
+
+* it have bunch of generic method like 
+		findall
+		Insert 
+		etc 
+	all that crap 
+
+
+--------------------------------------
+#4 model Class
+--------------------------------------
+
+in replacement of @entity 
+
+we use @Document 
+
+coz Document represent a single entity 
+in the collection 
+
+"its like each row" -> one guy stuff
+
+--------------------------------------
+#5 saving entity to db
+--------------------------------------
+
+well nothing special
+
+just first (I) navigate in mongosh
+
+show dbs
+use db_name
+
+(ii) to do stuff 
+
+db.db_name.find()
+
+----------------------
+
+NOTE:- generally the db gives each 	entity a id by default and 	its type is "object ID"
+
+FUN FACT :- 
+
+#	IF U give id on ur own the 	store one have ur id of ur type 
+
+#	won't give - automatic id of 	object id type
+
+#	but if give new entity on same 	id     will automatically 	overrite the content 
+

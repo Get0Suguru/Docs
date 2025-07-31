@@ -1,0 +1,66 @@
+------------------------------------------
+#17 transactional annotation 
+------------------------------------------
+
+
+well now the method will be treated as a single operation
+
+I. give the transactional annotation
+
+ii. use the @EnableTransactionManagement
+	
+	above the app's main class   ok 
+	
+	near the @SpringBootApplication
+			|-> the 3 in one annotation ok
+
+
+iii. make bean
+
+iv. but the local mongo don't have replication
+
+why? 
+ -> so that spring start tracking the methods annotated with 	transactional ok 
+
+    * spring make transactional context 
+		which have all the db operations regards the 		method 
+	and they were treated as one 
+
+   * by doin this we are achieving atomicity for that method
+
+
+------------------------------------------
+ #2 who do that shit of transaction | rollback or commit
+------------------------------------------
+
+platformTransactionManager  -> interface
+
+* its implementation " mongoTransactionalManager"
+
+
+------------------------------------------
+ #3 Make bean of MongoTransactional manager
+------------------------------------------
+
+@Bean
+PublicTransactionalManager name(MongoDbFactory dbFactory)
+
+	return new MongoTransManager(dbFac)
+
+
+Note:- note mongoDbFActory help u make connection to ur database ok
+
+
+------------------------------------------
+ #4 Replication req in db   ||  for transactional stuff
+------------------------------------------
+
+in mongodb replication is needed for transactional stuff to do
+
+so we move to mongo atlas
+
+* local mongo can't bitch  
+
+--------------NOt MUch digging deep----------------------- 
+
+	

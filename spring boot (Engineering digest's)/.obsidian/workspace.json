@@ -1,0 +1,171 @@
+{
+  "main": {
+    "id": "e4e5c3df72752d10",
+    "type": "split",
+    "children": [
+      {
+        "id": "b8a7d6e4189daf3a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "764e993e32c6d7ec",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "5365677d0bc9bd8d",
+    "type": "split",
+    "children": [
+      {
+        "id": "68697142bc871fb9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "255ed1c8aa0f2059",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "0f186b17d7448bdf",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 231.5
+  },
+  "right": {
+    "id": "906250c3f5eef255",
+    "type": "split",
+    "children": [
+      {
+        "id": "6b55205161b70905",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "5d6aab1a284d300e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "27. Logging (.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for 27. Logging ("
+            }
+          },
+          {
+            "id": "8bdaccacac345478",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "27. Logging (.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from 27. Logging ("
+            }
+          },
+          {
+            "id": "260a857d0ca7ac56",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "d9444daba31fcbd1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "27. Logging (.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of 27. Logging ("
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "bases:Create new base": false,
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false
+    }
+  },
+  "active": "764e993e32c6d7ec",
+  "lastOpenFiles": [
+    "Untitled.base",
+    "27. Logging (learnings).md",
+    "27.2  Logging setup.md",
+    "Pasted image 20250819033349.png",
+    "Pasted image 20250819032201.png",
+    "Pasted image 20250819032153.png",
+    "Pasted image 20250819031822.png",
+    "Pasted image 20250819010327.png",
+    "Pasted image 20250819010312.png",
+    "Pasted image 20250819005358.png",
+    "Pasted image 20250819004919.png",
+    "Pasted image 20250819004309.png",
+    "Pasted image 20250819003923.png"
+  ]
+}

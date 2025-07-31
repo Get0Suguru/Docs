@@ -1,0 +1,96 @@
+#18 MONgo db Atlas
+
+------------------------------------------
+ #1 make ur account 
+------------------------------------------
+
+
+------------------------------------------
+ #2 quick start 
+------------------------------------------
+
+
+step:1 			
+	
+ how would u like to authenticate ur connection
+
+		|
+	   ------------------
+	  |		     |
+	username	certificate
+	password
+
+
+step:2------------------------------------------------
+
+ 
+
+	where would u like ot connect from 
+			|
+	   ---------------------------
+	  |		    	      |
+    local evn		       	cloud environment
+
+
+IMP - 	add enteries to ip access list 
+
+
+---------------------------------------
+#3 how its protects   ||  ip access list 
+---------------------------------------
+
+
+* rem ur uri -> in application.properties 
+	
+	it single handeley connect ur app to db 
+		had username pass all encoded in
+
+
+* so even with that got leaked 
+	"WE HAVE IP ACCESS LIST PROTECTION"
+
+
+------------------------------------------
+#4 cluster, sharding, replecation 
+------------------------------------------
+
+* cluster -> cluster is group of nodes  || saral bhasha me ->
+
+so clustor is group of servers working together
+
+saying it has clustor means we don't have one server handeling the db we have group of server working together
+
+
+"By WORKIGN TOGETHER THEY BRING GOOD SHI"
+
+-----------------------------------------------------
+
+I. sharding -> data stored in distributed manner 
+
+		data splitted and stored across mutli server 
+
+	based on the key range we took request to perticular 	server 
+	so now we have mutli server handeling reqests 
+
+	super fast 
+
+  NOTE : - this happen by "QUERY ROUTING" I mentioned above 
+
+------------------------------------------
+
+ii. replication -> 	same whole copy of server running 		into another server too 
+		
+	* so if one got blast -> transfer req to other 
+		never stopping | no matter what 
+		never site down time 
+
+
+------------------------------------------
+ #3 TIme to connect 
+------------------------------------------
+
+	Press connect 
+	get the uri and put it in ur app
+
+
+* spring.data.mongodb.uri

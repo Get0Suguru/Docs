@@ -1,0 +1,49 @@
+note in notbook afterwards
+
+
+Exactly—you’ve got it!
+@NonNull is like a warning sign or a note to yourself and other developers that says:
+“Hey, this field should never be null!”
+
+
+
+@NonNull: The Warning Sign
+What it does:
+
+Marks a field, method parameter, or return value as “should not be null.”
+
+
+
+@NotNull: The Inspector
+What it does:
+
+Enforces that the field is not null at runtime (when saving or validating).
+
+---------------------------------------------------------------------------------------------------------------
+
+Annotation			Package/Origin		Runtime Check	Static 	Main Use Case
+@NonNull (Lombok)		lombok.NonNull		Yes		Some	Lombok null-checks in methods/ctors
+@NonNull (Spring)		org.springframework.lang No		Yes 	Spring code/documentation
+@NonNull (MongoDB Driver)	com.mongodb.lang	No		Yes	MongoDB driver code
+@Nonnull (Jakarta/Javax)	jakarta.annotation	No		Yes	Standard Java/Jakarta null contract
+@NonNull (JSpecify)		org.jspecify.nullness	No		Yes	Future-proof, cross-tool null safety
+@NotNull (Bean Validation)	javax.validation	Yes		Yes	Bean validation (runtime+static)
+
+
+
+------------------------------------------------
+
+@NonNull of Lombok is for arguments u pass in constuructor 
+
+rem -> requiredArgsConstructor 
+
+that bitch asks for only those which are marked nonnull 
+while making the object of that class 
+
+-----------------------------------------------
+
+#2 why collections are not getting created
+
+
+saar - > mongodb is lazy  -> u insert one then we create mf
+

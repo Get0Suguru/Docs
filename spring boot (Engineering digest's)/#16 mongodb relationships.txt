@@ -1,0 +1,101 @@
+------------------------------------------
+#1 how to index a field   ||  using the model class
+------------------------------------------
+
+@Indexed 
+
+	write this above the field 
+	
+	ii. some attributes it have like 
+		unique   -> makes each entity be unique in db
+
+
+IMP NOTE:-
+
+	alone this won't be able to index the field 
+
+	"one more thing" :- set this property 
+
+    *   spring.data.mongodb.auto-index-creation=true				
+
+------------------------------------------
+ #2   @NonNull
+------------------------------------------
+
+	that's a Lombok annotation 
+
+	to keep things nonnull
+
+
+------------------------------------------
+ #3 @DbRef
+------------------------------------------
+
+	unlike the join analogy -> drop it off completely
+
+	
+	ii. the mongo db are loosely and creative 
+	iii. think in term that u want to keep list of 
+		journals in users
+
+	
+note:- but have to keep the ref (like foreign key colm)
+	no we keep their id  
+		mimics the (list of documents) collection of 		journals
+
+	but keeping the ref only 
+
+	" so called @DBref "
+
+	--------------------------------------------------
+
+BTS:- visually if u look up in the db 
+
+     * u see the thing stored is a DBRef obj like (manyofthm)
+	
+     * DBRef("Linked_collection_name", ObjectId("doc_obj_id))
+	
+	same next,
+
+
+------------------------------------------
+ #4 No args constructor || why so imp
+------------------------------------------
+
+well no args constructor are extremely important 
+
+	for json -> Pojo (plain old java obj)
+
+    *   if ur pojo(model class) don't have no arg const
+	
+	ur java keeps giving error for saving/dealing with 	the model obj   || due to not able to convert 	
+
+
+------------------------------------------
+#5 Mongo don't have CASCADE delete 
+------------------------------------------
+
+ -> if I delete the child entity 
+	its foreign key (ref thing) in the parent 
+	
+	will be deleted automatically 
+
+------------------ that's fancy cascade delete--------------
+
+
+in mongo it won't work  
+
+   * 	"so grep on the parent and delete manually"
+
+
+------------------------------------------
+ #5.5  NExt save achieve ->  data consistency
+------------------------------------------
+
+well the refrence remains even the child is deteled 
+
+	will be cured once u save the next entity 
+
+	it will cure the trash one 
+
+   *f	but do it in real time consistent | good practice 

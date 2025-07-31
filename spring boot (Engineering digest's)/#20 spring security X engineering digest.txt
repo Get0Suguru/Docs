@@ -1,0 +1,123 @@
+lazy for|after vid 20 engineering digest notes 
+
+ __________
+| video 20 | ------------------------------------------------------------------------------------------------
+|__________|
+
+# spring security 
+
+
+I) once u add dependency 
+	
+	by default spring will secure all the endpoints -> by giving u a user (user) and pass (in console) 
+	
+	-> u pass that in auth (postman)  -> but u notice that the same things is send in hearder (auth one's) 	
+		
+		but encoded ok  |  and as (user: password)  encode this 
+
+
+
+	auth Header 
+			
+		Key 			value
+					
+		Authorization    	Basic encoded(user: password)
+
+---------------------------------------------------------------------------------------------------------
+
+ii.  customize authorization (alter and make security filter chain)
+
+
+
+	Security Filter chain 
+		
+		"extends webSecurityConfigurerAdapter"
+
+			WebSecurityConfigurerAdapter is a utility class in the Spring Security framework that provides default 				configurations and allows customization of certain features. By extending it, you can configure and 				customize Spring Security for your application needs.
+
+ 
+
+ * inside webSecurityConfigurerAdapter  
+
+ 	u find multiple "configure" method    -> 	we gonna modify that 
+
+
+	ii.2  we override the httpSecurity one    configure ok 
+
+
+
+	why? 
+		this method provides a way to configure how requrests are secured. It defines how "request matching" should be done 		and what "security actions" should be applied.
+
+
+* http instance 
+
+	the instance passed down to the method -> we gonna play with that to mod our security 
+
+
+	.authorizeRequest()  	-> 	to start authorizing http requests 
+
+
+
+* method chaining 
+
+	the . . u gonna play in filter chain 
+		
+		isko method chaining bolte hain ok
+
+
+* .and() 
+
+	is a method to join several configurations. it helps to continue the configuration from the root (httpsecurty)
+
+	mane - "ye apke phir se http pe/ root pe le jayega   matlab ap root pe wapas pahuch gye method lagane ke liye"
+
+
+* .formLogin() 
+	
+	this provides spring default form login    ||   yaad hai vo neela sa form login vo ye enable kar deta hai simply 
+
+
+	well well 
+
+   NOTE:-  when u use the .formLogin() method in our security config without specifying 
+				.loginPage("")  then, the default login page becomes activated
+
+
+
+	
+  How? u get the login form
+		
+		spring boot have a built in controller that handles /login 
+
+		when u don't do urs 
+
+
+
+ ii. default logout 
+
+
+	by default, spring security also provides the logout functionality. when .logout() is configured, a post request to /logout 
+	will log the user out and invalid their session.
+
+
+
+iii. basic authentication 
+		
+	by default basic authentication is stateless 
+
+
+--------------------- what is basic authentication -----------------------------------------------------------
+
+	the default security spring provides || all endpoints authenticated || give user and password
+
+
+	that's called the basic authentication 
+
+
+	and yes its stateless
+
+	means server won't remember nothing about session  || its stateless || remember less 
+
+
+---------------------------------------------------------------------------------------------------------

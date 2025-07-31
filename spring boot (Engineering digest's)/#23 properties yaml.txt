@@ -1,0 +1,91 @@
+------------------------------------------
+#1 what's classPath -> place to find stuff for ur program ig
+------------------------------------------
+
+ 	* its just a list of "Jars" & "directories" etc (collectimpstuf
+								|
+	* that are used by JVM----------------------------------|
+
+Story 
+|___________
+	    jvm need byte code -> and the bytecode is stored in classpath
+
+
+------------------------------------------
+Saar -> classpath is a way to tell jvm -> hey here are ur things bytecode
+------------------------------------------
+
+	
+	* inside class path there are diff type of files 	
+		              like
+			       	|
+	     ___________________|___________________
+	    |			|	 	    |	
+	    |			|	    	    |
+	 .class		       jars 		config files
+						
+						ex- app.properties
+
+ 
+* application.properties folder path is given to classpath to access
+	
+  so if u keep ur properties config file somewhere else u gotta give 
+  classpath the path of it
+
+
+-----------------------------------------------------------------------
+Also :-  all the dependency u used (rem in pom.xml) are also packaged
+	 as "Jars" in class path    ok
+-----------------------------------------------------------------------
+
+
+
+
+------------------------------------------
+#2 .YML  aka YAML  format  (to define application properties)
+------------------------------------------
+
+	* it highly use indentation (like python)
+
+
+
+------------------------------------------
+#3 Mvn stuff (terminal) for windows 
+------------------------------------------
+
+
+* unlike Linux u can't use mvn commands directly on windows terminal
+
+* its solution is mvn wrapper 
+
+	so u notice .\mvnw  whatever_the_Command
+
+	w-> wrapper here
+
+
+------------------------------------------
+#4 One more Way to give properties (the cmd line argument)
+------------------------------------------
+
+	while running the jar of our app (in the target folder)
+
+	use after the path of application  --property=value
+
+	ex->
+	
+	java -jar .\journalapp-0.0.1-snapshot.jar --server.port=6969
+
+
+
+* note -> can do same thing as run/debug section
+	 	by passing in program arguments 
+
+
+------------------------------------------
+#5 priority of order (of properties) => if given same multi times
+------------------------------------------
+
+
+	* priority order
+
+ cmd line properties >> application.properties >> application.yml
